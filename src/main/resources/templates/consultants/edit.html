@@ -1,0 +1,79 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Edit Consultant')}"></head>
+  <body>
+    <nav th:replace="~{fragments/layout :: navbar('consultants')}"></nav>
+
+    <div class="container">
+      <h2 class="mb-4">Edit Consultant</h2>
+
+      <form
+        th:action="@{/consultants/edit/{id}(id=${consultant.id})}"
+        th:object="${consultant}"
+        method="post"
+      >
+        <input type="hidden" th:field="*{id}" />
+
+        <input type="hidden" name="redirectUrl" th:value="${redirectUrl}" />
+
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" th:field="*{name}" class="form-control" />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('name')}"
+            th:errors="*{name}"
+          ></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="text" th:field="*{email}" class="form-control" />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('email')}"
+            th:errors="*{email}"
+          ></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input type="text" th:field="*{phone}" class="form-control" />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('phone')}"
+            th:errors="*{phone}"
+          ></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Technology</label>
+          <input type="text" th:field="*{technology}" class="form-control" />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('technology')}"
+            th:errors="*{technology}"
+          ></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Experience (years)</label>
+          <input type="number" th:field="*{experience}" class="form-control" />
+          <div
+            class="text-danger"
+            th:if="${#fields.hasErrors('experience')}"
+            th:errors="*{experience}"
+          ></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          <select th:field="*{status}" class="form-select">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="/consultants" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+    <div th:replace="~{fragments/add-modal :: modal('consultants')}"></div>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

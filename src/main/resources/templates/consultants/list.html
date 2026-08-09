@@ -1,0 +1,114 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Consultants')}"></head>
+  <body>
+    <nav th:replace="~{fragments/layout :: navbar('consultants')}"></nav>
+
+    <div class="container">
+      <h2 class="mb-4">All Consultants</h2>
+      <!-- <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#addConsultantModal"
+      >
+        + Add Consultant
+      </button> -->
+      <form th:action="@{/consultants}" method="get" class="d-flex mb-3 gap-2">
+        <input
+          type="text"
+          name="keyword"
+          th:value="${keyword}"
+          class="form-control"
+          placeholder="Search by name or technology"
+        />
+        <button type="submit" class="btn btn-success">Search</button>
+      </form>
+
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>
+              <a
+                class="text-decoration-none text-white"
+                th:href="@{/consultants(sortBy='name', keyword=${keyword})}"
+                >Name <span th:text="${sortBy == 'name' ? '▲' : '△'}"></span
+              ></a>
+            </th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>
+              <a
+                class="text-decoration-none text-white"
+                th:href="@{/consultants(sortBy='technology', keyword=${keyword})}"
+                >Technology
+                <span th:text="${sortBy == 'technology' ? '▲' : '△'}"></span
+              ></a>
+            </th>
+            <th>
+              <a
+                th:href="@{/consultants(sortBy='experience', keyword=${keyword})}"
+                class="text-decoration-none text-white"
+              >
+                Experience (yrs)
+                <span th:text="${sortBy == 'experience' ? '▲' : '△'}"></span>
+              </a>
+            </th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${consultants}">
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.phone}"></td>
+            <td th:text="${c.technology}"></td>
+            <td th:text="${c.experience}"></td>
+            <td th:text="${c.status}"></td>
+            <td>
+              <a
+                th:href="@{/consultants/edit/{id}(id=${c.id})}"
+                class="btn btn-sm btn-primary"
+                ><i class="bi bi-pencil"></i
+              ></a>
+              <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                th:attr="data-id=${c.id},data-name=${c.name}"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(consultants)}">
+            <td colspan="7" class="text-center text-muted">
+              No consultants found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <nav th:if="${totalPages > 1}">
+        <ul class="pagination">
+          <li
+            class="page-item"
+            th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+            th:classappend="${i == currentPage} ? 'active'"
+          >
+            <a
+              class="page-link"
+              th:href="@{/consultants(page=${i}, keyword=${keyword}, sortBy=${sortBy})}"
+              th:text="${i + 1}"
+            ></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div th:replace="~{fragments/delete-modal :: modal('consultants')}"></div>
+    <div th:replace="~{fragments/add-modal :: modal('consultants')}"></div>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

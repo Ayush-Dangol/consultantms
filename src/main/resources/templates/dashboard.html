@@ -1,0 +1,98 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+  <body>
+    <nav th:replace="~{fragments/layout :: navbar('dashboard')}"></nav>
+
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dashboard</h2>
+        <!-- <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#addConsultantModal"
+        >
+          + Add Consultant
+        </button> -->
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card text-bg-primary">
+            <div class="card-body">
+              <h6 class="card-title">Total Consultants</h6>
+              <p class="fs-2 mb-0" th:text="${totalConsultants}">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-bg-success">
+            <div class="card-body">
+              <h6 class="card-title">Active Consultants</h6>
+              <p class="fs-2 mb-0" th:text="${activeConsultants}">0</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-bg-danger">
+            <div class="card-body">
+              <h6 class="card-title">Inactive Consultants</h6>
+              <p class="fs-2 mb-0" th:text="${inactiveConsultants}">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="mt-5 mb-3">Top 5 by Experience</h4>
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Technology</th>
+            <th>Experience (yrs)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${topConsultants}">
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.technology}"></td>
+            <td th:text="${c.experience}"></td>
+            <td th:text="${c.status}"></td>
+            <td>
+              <a
+                th:href="@{/consultants/edit/{id}(id=${c.id})}"
+                class="btn btn-sm btn-primary"
+                ><i class="bi bi-pencil"></i
+              ></a>
+              <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                th:attr="data-id=${c.id},data-name=${c.name}"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(topConsultants)}">
+            <td colspan="4" class="text-center text-muted">
+              No consultants yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <a href="/consultants" class="btn btn-outline-primary mt-4"
+        >View All Consultants</a
+      >
+    </div>
+
+    <div th:replace="~{fragments/add-modal :: modal('dashboard')}"></div>
+    <div th:replace="~{fragments/delete-modal :: modal('dashboard')}"></div>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>
